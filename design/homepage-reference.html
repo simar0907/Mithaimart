@@ -1,0 +1,253 @@
+<!-- Design reference for the MithaiMart homepage, made in a Claude chat before the build. It holds the layout, colours, drawings and sample data. It is a design-tool file: it does not run on its own in a browser and is not part of the live site. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MithaiMart homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Yatra+One&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#3B0B26}a:hover{color:#B4125A}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1E6FD9;outline-offset:3px}
+</style>
+</helmet>
+<div id="top" style="font-family: Mukta, sans-serif; color: #3B0B26; font-size: 17px; line-height: 1.5; background: #FFFFFF">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<symbol id="katli" viewBox="0 0 100 100"><path d="M50 12 92 52 50 92 8 52Z" fill="#B9A27C"></path><path d="M50 6 92 46 50 86 8 46Z" fill="#F3E6C8"></path><path d="M50 20 76 46 50 72 24 46Z" fill="#C9D2DA"></path><path d="M50 20 63 33 37 59 24 46Z" fill="#EEF2F5"></path></symbol>
+<symbol id="laddoo" viewBox="0 0 100 100"><circle cx="50" cy="52" r="41" fill="#D9730D"></circle><circle cx="47" cy="48" r="36" fill="#F3941E"></circle><g fill="#FFC04D"><circle cx="34" cy="32" r="6"></circle><circle cx="52" cy="26" r="5"></circle><circle cx="66" cy="40" r="6"></circle><circle cx="46" cy="45" r="6"></circle><circle cx="28" cy="52" r="5"></circle><circle cx="60" cy="60" r="6"></circle><circle cx="42" cy="66" r="5"></circle></g><path d="M50 36l8 5-8 6-7-5Z" fill="#6F9A3B"></path></symbol>
+<symbol id="jalebi" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M50 50c5-7 14 0 9 9-7 11-27 6-28-9-1-19 21-29 37-19 19 12 17 42-4 51-25 10-52-7-52-33 0-21 16-37 37-38" stroke="#C85A00" stroke-width="13"></path><path d="M50 50c5-7 14 0 9 9-7 11-27 6-28-9-1-19 21-29 37-19 19 12 17 42-4 51-25 10-52-7-52-33 0-21 16-37 37-38" stroke="#FF9A1F" stroke-width="8"></path></g></symbol>
+<symbol id="mysore" viewBox="0 0 100 100"><path d="M12 34 60 18 90 34 90 66 42 84 12 68Z" fill="#C98512"></path><path d="M12 34 60 18 90 34 42 52Z" fill="#F6C04A"></path><path d="M42 52 90 34 90 66 42 84Z" fill="#E3A126"></path><g fill="#B97508"><circle cx="54" cy="58" r="3"></circle><circle cx="66" cy="62" r="3"></circle><circle cx="78" cy="50" r="3"></circle><circle cx="60" cy="70" r="2.5"></circle><circle cx="80" cy="62" r="2.5"></circle></g></symbol>
+<symbol id="rosogolla" viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="46" ry="22" fill="#C9B27A"></ellipse><ellipse cx="50" cy="66" rx="40" ry="17" fill="#EAD9A4"></ellipse><circle cx="34" cy="52" r="22" fill="#FFFFFF"></circle><circle cx="66" cy="54" r="22" fill="#F4F1EC"></circle><circle cx="50" cy="38" r="22" fill="#FFFFFF" stroke="#E2DCD0" stroke-width="2"></circle></symbol>
+<symbol id="bhujia" viewBox="0 0 100 100"><path d="M8 72Q50 14 92 72Q50 96 8 72Z" fill="#D98A12"></path><g fill="none" stroke="#FFD064" stroke-width="5" stroke-linecap="round"><path d="M18 68q14-18 26-6"></path><path d="M36 46q16-8 22 6"></path><path d="M56 68q10-18 26 0"></path><path d="M30 78q18-14 34 2"></path><path d="M46 60q10-10 24-6"></path><path d="M46 36q10-8 14 4"></path></g></symbol>
+<symbol id="chakli" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M50 50c4-6 12 0 8 8-7 11-26 5-26-9 0-18 22-26 36-16 18 13 14 41-6 49-24 9-50-8-49-33 1-20 17-35 37-35 19 0 33 9 39 24" stroke="#A9601A" stroke-width="10"></path><path d="M50 50c4-6 12 0 8 8-7 11-26 5-26-9 0-18 22-26 36-16 18 13 14 41-6 49-24 9-50-8-49-33 1-20 17-35 37-35 19 0 33 9 39 24" stroke="#E8AE5E" stroke-width="6" stroke-dasharray="1 8"></path></g></symbol>
+<symbol id="chips" viewBox="0 0 100 100"><circle cx="34" cy="62" r="26" fill="#E0A100"></circle><circle cx="34" cy="60" r="22" fill="#FFD83D"></circle><circle cx="66" cy="64" r="26" fill="#E0A100"></circle><circle cx="66" cy="62" r="22" fill="#FFE05C"></circle><circle cx="50" cy="36" r="27" fill="#E0A100"></circle><circle cx="50" cy="34" r="23" fill="#FFE880"></circle><g fill="#C28A00"><circle cx="46" cy="30" r="2.5"></circle><circle cx="55" cy="31" r="2.5"></circle><circle cx="50" cy="39" r="2.5"></circle></g></symbol>
+<symbol id="peda" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="42" ry="34" fill="#B98A4E"></ellipse><ellipse cx="50" cy="50" rx="42" ry="34" fill="#EBCB96"></ellipse><ellipse cx="50" cy="48" rx="22" ry="16" fill="#D6AE70"></ellipse><path d="M38 48l10-8 4 8-6 7ZM54 42l10 5-8 8-5-5Z" fill="#6F9A3B"></path></symbol>
+<symbol id="jamun" viewBox="0 0 100 100"><ellipse cx="50" cy="72" rx="46" ry="20" fill="#E2A13A"></ellipse><circle cx="33" cy="56" r="24" fill="#6B2A12"></circle><circle cx="68" cy="56" r="24" fill="#7C3417"></circle><circle cx="50" cy="36" r="24" fill="#8C3D1B"></circle><ellipse cx="42" cy="27" rx="8" ry="5" fill="#D98A5C"></ellipse></symbol>
+<symbol id="khakhra" viewBox="0 0 100 100"><circle cx="52" cy="55" r="41" fill="#B27B2C"></circle><circle cx="49" cy="49" r="41" fill="#EFC57C"></circle><g fill="#B8742A"><circle cx="34" cy="34" r="5"></circle><circle cx="60" cy="28" r="4"></circle><circle cx="68" cy="52" r="6"></circle><circle cx="42" cy="60" r="5"></circle><circle cx="56" cy="74" r="4"></circle><circle cx="24" cy="54" r="4"></circle></g><g fill="#5E8A35"><circle cx="48" cy="42" r="2.5"></circle><circle cx="30" cy="68" r="2.5"></circle><circle cx="74" cy="38" r="2.5"></circle></g></symbol>
+<symbol id="sandesh" viewBox="0 0 100 100"><path d="M50 94C18 84 8 62 14 40c12-2 18 2 22 8 0-16 6-28 14-36 8 8 14 20 14 36 4-6 10-10 22-8 6 22-4 44-36 54Z" fill="#E58FB0"></path><path d="M50 88C26 78 20 62 22 48c12 4 18 14 28 40 10-26 16-36 28-40 2 14-4 30-28 40Z" fill="#F7BFD2"></path><circle cx="50" cy="52" r="7" fill="#F5A81C"></circle></symbol>
+</svg>
+
+<header style="background: #B4125A; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="#top" style="font-family: 'Yatra One', serif; font-size: 32px; line-height: 1; color: #FFC233; text-decoration: none">MithaiMart</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px">
+<a href="#counter" onClick="{{ goSweets }}" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Sweets</a>
+<a href="#counter" onClick="{{ goNamkeen }}" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Namkeen</a>
+<a href="#boxes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Festival boxes</a>
+<a href="#builder" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Build a box</a>
+</nav>
+<div style="flex: 1 1 220px; display: flex">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search sweets and namkeen</label>
+<input id="q" type="search" placeholder="Search kaju katli, chakli…" value="{{ q }}" onChange="{{ onSearch }}" style="width: 100%; min-width: 0; height: 46px; box-sizing: border-box; border: 0; border-radius: 8px; padding: 0 16px; background: #FFFFFF; color: #3B0B26">
+</div>
+<a href="#top" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Log in</a>
+<a href="#top" aria-live="polite" style="background: #FFC233; color: #3B0B26; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px">Cart ({{ cart }})</a>
+</div>
+</header>
+
+<section style="background: #B4125A; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 24px clamp(48px, 6vw, 84px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Yatra One', serif; font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.08">Fresh mithai, weighed for you</h1>
+<p style="margin: 22px 0 32px; font-size: 20px; max-width: 30em">Pick a sweet and a weight. You see the price and the best-before date before you pay.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px">
+<sc-for list="{{ picks }}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 8px; border: 2px solid {{ p.line }}; border-radius: 8px; background: {{ p.bg }}; color: {{ p.fg }}"><svg width="36" height="36" aria-hidden="true"><use href="{{ p.art }}"></use></svg>{{ p.name }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ heroWeights }}" as="w" hint-placeholder-count="3">
+<button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-height: 52px; padding: 0 24px; border: 2px solid {{ w.line }}; border-radius: 8px; background: {{ w.bg }}; color: {{ w.fg }}; font-weight: 700; font-size: 19px">{{ w.label }}</button>
+</sc-for>
+<button type="button" onClick="{{ add }}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 8px; background: #FFC233; color: #3B0B26; font-weight: 700; font-size: 19px">Add to cart</button>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; max-width: 540px; margin: 0 auto">
+<div role="img" aria-label="{{ boxLabel }}" style="margin: 0 7%; background: #FFC233; border-radius: 14px; padding: 4.5%">
+<div style="background: #FFFFFF; border-radius: 5px; padding: 3%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="16">
+<div style="aspect-ratio: 1 / 1; background: {{ c.bg }}; border-radius: 50%"><sc-if value="{{ c.full }}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><use href="{{ c.art }}"></use></svg></sc-if></div>
+</sc-for>
+</div>
+</div>
+<div style="height: 12px; background: #DDE3E8; border-radius: 6px"></div>
+<div style="margin: 0 4%; background: #3B0B26; border-radius: 0 0 14px 14px; padding: 20px 24px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px">
+<div><div style="font-size: 15px; color: #F3CFDF">Weight</div><div style="font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; line-height: 1.2">{{ heroWeight }}</div></div>
+<div><div style="font-size: 15px; color: #F3CFDF">Price</div><div style="font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; line-height: 1.2; color: #FFC233">{{ heroPrice }}</div></div>
+<div><div style="font-size: 15px; color: #F3CFDF">Best before</div><div style="font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; line-height: 1.2">{{ heroDate }}</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="counter" style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px">
+<h2 style="margin: 0 0 22px; font-family: 'Yatra One', serif; font-weight: 400; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">At the counter today</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 36px; margin-bottom: 34px">
+<div role="group" aria-label="Type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 18px; border: 2px solid #3B0B26; border-radius: 8px; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px"><label for="region">Region</label>
+<select id="region" value="{{ region }}" onChange="{{ onRegion }}" style="height: 44px; padding: 0 12px; border: 2px solid #3B0B26; border-radius: 8px; background: #FFFFFF; color: #3B0B26"><option value="All">All India</option><option value="North">North</option><option value="West">West</option><option value="East">East</option><option value="South">South</option></select></div>
+<div role="group" aria-label="Show prices for" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span>Prices for</span>
+<sc-for list="{{ gridWeights }}" as="w" hint-placeholder-count="3"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-height: 44px; padding: 0 14px; border: 2px solid #3B0B26; border-radius: 8px; background: {{ w.bg }}; color: {{ w.fg }}">{{ w.label }}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 0; font-size: 20px">Nothing matches that search. Try another name, or set the region back to All India.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr)); gap: 36px 22px">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="12">
+<article style="display: flex; flex-direction: column; min-width: 0">
+<div style="background: {{ p.tint }}; border-radius: 10px; aspect-ratio: 5 / 4; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 58%; height: 76%"><use href="{{ p.art }}"></use></svg></div>
+<h3 style="margin: 14px 0 0; font-size: 21px; line-height: 1.25; font-weight: 700">{{ p.name }}</h3>
+<p style="margin: 2px 0 12px; color: #6A4157">From {{ p.place }}. Keeps {{ p.days }} days.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<div style="font-size: 22px; font-weight: 700">{{ p.price }} <span style="font-size: 15px; font-weight: 400; color: #6A4157">for {{ p.weight }}</span></div>
+<button type="button" onClick="{{ p.add }}" aria-label="{{ p.addLabel }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #B4125A; color: #FFFFFF; font-weight: 700">Add</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="boxes" style="background: #DDE9C4">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px">
+<h2 style="margin: 0; font-family: 'Yatra One', serif; font-weight: 400; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Festival boxes</h2>
+<p style="margin: 12px 0 34px; font-size: 19px; max-width: 36em">Each box is a fixed 1 kg mix. Its best-before date follows the sweet that keeps the shortest.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 36px 26px">
+<sc-for list="{{ boxes }}" as="b" hint-placeholder-count="4">
+<article style="display: flex; flex-direction: column">
+<div aria-hidden="true" style="background: {{ b.color }}; border-radius: 12px; padding: 14px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ b.cells }}" as="a" hint-placeholder-count="4"><div style="background: #FFFFFF; border-radius: 3px; padding: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px"><svg viewBox="0 0 100 100" width="100%"><use href="{{ a }}"></use></svg><svg viewBox="0 0 100 100" width="100%"><use href="{{ a }}"></use></svg><svg viewBox="0 0 100 100" width="100%"><use href="{{ a }}"></use></svg><svg viewBox="0 0 100 100" width="100%"><use href="{{ a }}"></use></svg></div></sc-for>
+</div></div>
+<h3 style="margin: 16px 0 4px; font-size: 22px; line-height: 1.25">{{ b.name }}</h3>
+<p style="margin: 0 0 14px">{{ b.mix }}</p>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px"><div><span style="font-size: 22px; font-weight: 700">{{ b.price }}</span> <span style="font-size: 15px">keeps {{ b.days }} days</span></div>
+<button type="button" onClick="{{ add }}" aria-label="{{ b.addLabel }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #B4125A; color: #FFFFFF; font-weight: 700">Add</button></div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="builder" style="background: #FFC233">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px; display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Yatra One', serif; font-weight: 400; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Tell us the festival, we’ll fill the box</h2>
+<p style="margin: 14px 0 26px; font-size: 19px; max-width: 32em">Say how many people are coming and what you want to spend. AI picks the sweets and weights, and keeps the total inside your budget.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 18px">
+<div><label for="fest" style="display: block; margin-bottom: 4px">Festival</label><select id="fest" value="{{ fest }}" onChange="{{ onFest }}" style="width: 100%; height: 50px; padding: 0 12px; border: 2px solid #3B0B26; border-radius: 8px; background: #FFFFFF; color: #3B0B26"><option>Diwali</option><option>Raksha Bandhan</option><option>Holi</option><option>Ganesh Chaturthi</option></select></div>
+<div><label for="people" style="display: block; margin-bottom: 4px">People</label><input id="people" type="number" min="1" value="{{ people }}" onChange="{{ onPeople }}" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 12px; border: 2px solid #3B0B26; border-radius: 8px; background: #FFFFFF; color: #3B0B26"></div>
+<div><label for="budget" style="display: block; margin-bottom: 4px">Budget in ₹</label><input id="budget" type="number" min="100" step="50" value="{{ budget }}" onChange="{{ onBudget }}" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 12px; border: 2px solid #3B0B26; border-radius: 8px; background: #FFFFFF; color: #3B0B26"></div>
+</div>
+<button type="button" onClick="{{ build }}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 8px; background: #3B0B26; color: #FFFFFF; font-weight: 700; font-size: 19px">Build my box</button>
+</div>
+<div aria-live="polite" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-radius: 12px; padding: 26px 28px; box-sizing: border-box">
+<h3 style="margin: 0 0 10px; font-size: 22px">{{ madeTitle }}</h3>
+<sc-for list="{{ made }}" as="m" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #E7D7DF"><svg width="44" height="44" aria-hidden="true" style="flex: none"><use href="{{ m.art }}"></use></svg><div style="flex: 1">{{ m.name }}, {{ m.weight }}</div><div style="font-weight: 700">{{ m.price }}</div></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; font-size: 20px; font-weight: 700"><div>{{ madeWeight }}</div><div>{{ madeTotal }}</div></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 36px 72px">
+<div><h2 style="margin: 0 0 8px; font-family: 'Yatra One', serif; font-weight: 400; font-size: 34px; line-height: 1.15">Ordering more than 5 kg?</h2><p style="margin: 0; font-size: 19px; max-width: 30em">10% comes off the bill on its own. There is no code to enter.</p></div>
+<div><h2 style="margin: 0 0 8px; font-family: 'Yatra One', serif; font-weight: 400; font-size: 34px; line-height: 1.15">Sending it as a gift?</h2><p style="margin: 0; font-size: 19px; max-width: 30em">Add gift wrap for ₹49 at checkout, with your own message of up to 150 characters.</p></div>
+</section>
+
+<footer style="background: #3B0B26; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<div style="font-family: 'Yatra One', serif; font-size: 28px; color: #FFC233">MithaiMart</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="#counter" style="color: #FFFFFF; padding: 10px 0">Sweets and namkeen</a><a href="#boxes" style="color: #FFFFFF; padding: 10px 0">Festival boxes</a><a href="#top" style="color: #FFFFFF; padding: 10px 0">My orders</a></nav>
+<div style="color: #F3CFDF">A student project. No real payments are taken.</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3970}}'>
+const P = [
+  ['katli','Kaju katli','Sweet','North','Uttar Pradesh',15,1080],
+  ['laddoo','Motichoor laddoo','Sweet','North','Rajasthan',10,560],
+  ['bhujia','Aloo bhujia','Namkeen','North','Bikaner',90,440],
+  ['mysore','Mysore pak','Sweet','South','Karnataka',12,720],
+  ['jalebi','Jalebi','Sweet','North','Delhi',2,480],
+  ['chakli','Chakli','Namkeen','West','Maharashtra',45,480],
+  ['rosogolla','Rosogolla','Sweet','East','Bengal',5,420],
+  ['peda','Kesar peda','Sweet','North','Mathura',7,640],
+  ['chips','Banana chips','Namkeen','South','Kerala',60,460],
+  ['sandesh','Rose sandesh','Sweet','East','Bengal',3,760],
+  ['khakhra','Methi khakhra','Namkeen','West','Gujarat',90,400],
+  ['jamun','Gulab jamun','Sweet','North','Delhi',5,460]
+].map(([id,name,type,region,place,days,kg]) => ({ id, name, type, region, place, days, kg, art: '#' + id }));
+const by = (id) => P.find((p) => p.id === id);
+const W = [[250,'250 g'],[500,'500 g'],[1000,'1 kg']];
+const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const gm = (g) => g >= 1000 ? (g / 1000) + ' kg' : g + ' g';
+const MIX = {
+  'Diwali': ['katli','laddoo','mysore','bhujia'],
+  'Raksha Bandhan': ['katli','peda','jamun','katli'],
+  'Holi': ['laddoo','khakhra','chakli','bhujia'],
+  'Ganesh Chaturthi': ['laddoo','peda','chips','laddoo']
+};
+const COLORS = ['#B4125A','#E8731A','#1E6FD9','#2E6B3A'];
+const tally = (ids) => { const m = {}; ids.forEach((i) => { m[i] = (m[i] || 0) + 250; }); return Object.keys(m).map((i) => ({ p: by(i), g: m[i] })); };
+const fill = (fest, people, budget) => {
+  const ids = [], order = MIX[fest], want = Math.max(2, Math.ceil(people * 100 / 250));
+  let total = 0, misses = 0, i = 0;
+  while (ids.length < want && misses < order.length) {
+    const id = order[i++ % order.length], c = by(id).kg / 4;
+    if (total + c <= budget) { ids.push(id); total += c; misses = 0; } else misses++;
+  }
+  return { fest, people, rows: tally(ids), total, grams: ids.length * 250 };
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hero: 'katli', hw: 500, gw: 500, type: 'All', region: 'All', q: '', cart: 0, fest: 'Diwali', people: '12', budget: '1500', made: fill('Diwali', 12, 1500) };
+  }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const add = () => this.setState((x) => ({ cart: x.cart + 1 }));
+    const h = by(s.hero), n = s.hw / 1000 * 16;
+    const d = new Date(); d.setDate(d.getDate() + h.days);
+    const onPink = (on) => ({ on, bg: on ? '#FFFFFF' : '#B4125A', fg: on ? '#3B0B26' : '#FFFFFF', line: on ? '#FFFFFF' : '#E58FB0' });
+    const onWhite = (on) => ({ on, bg: on ? '#3B0B26' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3B0B26' });
+    const q = s.q.trim().toLowerCase();
+    const list = P.filter((p) => (s.type === 'All' || p.type === s.type) && (s.region === 'All' || p.region === s.region) && (!q || (p.name + ' ' + p.place).toLowerCase().includes(q)));
+    const m = s.made;
+    return {
+      add, cart: s.cart, q: s.q, region: s.region, fest: s.fest, people: s.people, budget: s.budget,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      onRegion: (e) => this.setState({ region: e.target.value }),
+      onFest: (e) => this.setState({ fest: e.target.value }),
+      onPeople: (e) => this.setState({ people: e.target.value }),
+      onBudget: (e) => this.setState({ budget: e.target.value }),
+      goSweets: set({ type: 'Sweet' }), goNamkeen: set({ type: 'Namkeen' }),
+      build: () => this.setState({ made: fill(s.fest, Math.max(1, Math.min(200, Number(s.people) || 1)), Number(s.budget) || 0) }),
+      picks: ['katli','laddoo','jalebi','peda','chakli'].map((id) => ({ ...by(id), ...onPink(s.hero === id), pick: set({ hero: id }) })),
+      heroWeights: W.map(([g, label]) => ({ label, ...onPink(s.hw === g), pick: set({ hw: g }) })),
+      gridWeights: W.map(([g, label]) => ({ label, ...onWhite(s.gw === g), pick: set({ gw: g }) })),
+      types: [['All','All'],['Sweet','Sweets'],['Namkeen','Namkeen']].map(([id, label]) => ({ label, ...onWhite(s.type === id), pick: set({ type: id }) })),
+      cells: Array.from({ length: 16 }, (_, i) => ({ full: i < n, art: h.art, bg: i < n ? '#FFFFFF' : '#F6E9EF' })),
+      boxLabel: 'A box holding ' + gm(s.hw) + ' of ' + h.name,
+      heroWeight: gm(s.hw), heroPrice: rs(h.kg * s.hw / 1000), heroDate: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+      none: list.length === 0,
+      products: list.map((p) => ({ ...p, tint: p.type === 'Sweet' ? '#DDE9C4' : '#FFE6A3', price: rs(p.kg * s.gw / 1000), weight: gm(s.gw), add, addLabel: 'Add ' + gm(s.gw) + ' ' + p.name + ' to cart' })),
+      boxes: Object.keys(MIX).map((name, i) => { const t = tally(MIX[name]); return { name: name + ' box', color: COLORS[i], cells: MIX[name].map((x) => '#' + x), mix: t.map((x) => x.p.name + ' ' + gm(x.g)).join(', '), price: rs(t.reduce((a, x) => a + x.p.kg * x.g / 1000, 0)), days: Math.min(...t.map((x) => x.p.days)), addLabel: 'Add ' + name + ' box to cart' }; }),
+      madeTitle: m.rows.length ? 'Sample ' + m.fest + ' box for ' + m.people : 'That budget is too small for a box. Try ₹300 or more.',
+      made: m.rows.map((x) => ({ art: x.p.art, name: x.p.name, weight: gm(x.g), price: rs(x.p.kg * x.g / 1000) })),
+      madeWeight: m.rows.length ? gm(m.grams) + ' in all' : '', madeTotal: m.rows.length ? rs(m.total) : ''
+    };
+  }
+}
+</script>
+</body>
+</html>
