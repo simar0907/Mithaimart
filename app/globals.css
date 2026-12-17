@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-pink: #b4125a;
+  --color-pink-line: #e58fb0;
+  --color-yellow: #ffc233;
+  --color-green-tile: #dde9c4;
+  --color-yellow-tile: #ffe6a3;
+  --color-plum: #3b0b26;
+  --color-plum-soft: #6a4157;
+  --font-sans: var(--font-mukta), sans-serif;
+  --font-display: var(--font-yatra), serif;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-plum);
+  font-size: 17px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1e6fd9;
+  outline-offset: 3px;
+}
