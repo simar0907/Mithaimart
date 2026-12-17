@@ -1,4 +1,4 @@
-import type { BoxItem, FestivalBox } from "./types";
+import type { BoxItem, Product } from "./types";
 
 export const WEIGHTS = [250, 500, 1000];
 
@@ -23,26 +23,61 @@ export function bestBefore(today: string, shelfLifeDays: number) {
 // A box keeps only as long as the sweet that keeps the shortest.
 export const boxShelfLife = (items: BoxItem[]) => Math.min(...items.map((item) => item.product.shelf_life_days));
 
-// Sample formula for the box builder. AI replaces this later.
-// Aims for about 100 g a person, in 250 g packs, and never goes over the budget.
-export function buildSampleBox(box: FestivalBox, people: number, budget: number) {
+export const BULK_LIMIT_GRAMS = 5000;
+export const GIFT_WRAP_FEE = 49;
+export const MAX_GIFT_MESSAGE = 150;
+
+// Shown in the cart and at checkout. The database works it all out again when the order is placed.
+export function orderTotals(lines: { grams: number; price: number; quantity: number }[], giftWrap = false) {
+  const grams = lines.reduce((sum, line) => sum + line.grams * line.quantity, 0);
+  const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  // Above 5 kg gets 10% off. Exactly 5 kg does not.
+  const discount = grams > BULK_LIMIT_GRAMS ? Math.round(subtotal * 10) / 100 : 0;
+  const giftFee = giftWrap ? GIFT_WRAP_FEE : 0;
+  return { grams, subtotal, discount, giftFee, total: subtotal - discount + giftFee };
+}
+
+export const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+export type Mix = { productId: number; grams: number }[];
+
+const mixPrice = (mix: Mix, products: Product[]) =>
+  mix.reduce((sum, item) => sum + priceFor(products.find((p) => p.id === item.productId)!.price_per_kg, item.grams), 0);
+
+// Takes out 250 g at a time, from the costliest sweet, until the box fits the budget.
+export function fitBudget(mix: Mix, products: Product[], budget: number): Mix {
+  let fitted = mix;
+  while (fitted.length > 0 && mixPrice(fitted, products) > budget) {
+    const kgPrice = (id: number) => products.find((p) => p.id === id)!.price_per_kg;
+    const costliest = fitted.reduce((a, b) => (kgPrice(b.productId) > kgPrice(a.productId) ? b : a));
+    fitted = fitted
+      .map((item) => (item === costliest ? { ...item, grams: item.grams - 250 } : item))
+      .filter((item) => item.grams > 0);
+  }
+  return fitted;
+}
+
+// Used when AI is not available. About 100 g a person, in 250 g packs, never over the budget.
+export function formulaMix(choices: Product[], people: number, budget: number): Mix {
   const packsWanted = Math.max(2, Math.ceil((people * 100) / 250));
-  const picked = new Map<number, BoxItem>();
+  const grams = new Map<number, number>();
   let packs = 0;
   let total = 0;
   let skipped = 0;
 
-  for (let i = 0; packs < packsWanted && skipped < box.items.length; i++) {
-    const { product } = box.items[i % box.items.length];
+  for (let i = 0; packs < packsWanted && skipped < choices.length; i++) {
+    const product = choices[i % choices.length];
     const price = priceFor(product.price_per_kg, 250);
-    if (total + price > budget) {
+    const next = (grams.get(product.id) ?? 0) + 250;
+    if (total + price > budget || next > product.stock_grams) {
       skipped++;
       continue;
     }
-    picked.set(product.id, { product, grams: (picked.get(product.id)?.grams ?? 0) + 250 });
+    grams.set(product.id, next);
     total += price;
     packs++;
     skipped = 0;
   }
-  return { festival: box.festival, people, items: [...picked.values()], grams: packs * 250, total };
+  return [...grams].map(([productId, weight]) => ({ productId, grams: weight }));
 }

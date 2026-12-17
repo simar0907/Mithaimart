@@ -1,31 +1,34 @@
-import type { TypeFilter } from "./product-list";
-
-type Props = {
-  cartCount: number;
-  search: string;
-  onSearch: (text: string) => void;
-  onPickType: (type: TypeFilter) => void;
-};
+import Link from "next/link";
+import { logOut } from "@/lib/actions/auth";
+import { getProfile } from "@/lib/auth";
+import { getCartCount } from "@/lib/cart";
 
 const link = "flex min-h-11 items-center hover:text-yellow";
 
-export function Header({ cartCount, search, onSearch, onPickType }: Props) {
+export async function Header() {
+  const [profile, cartCount] = await Promise.all([getProfile(), getCartCount()]);
   return (
     <header className="bg-pink text-white">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-7 gap-y-3 px-6 py-4">
-        <p className="font-display text-[32px] leading-none text-yellow">MithaiMart</p>
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-7 gap-y-2 px-6 py-4">
+        <Link href="/" className="flex min-h-11 items-center font-display text-[32px] leading-none text-yellow">MithaiMart</Link>
         <nav aria-label="Main" className="order-last flex w-full flex-wrap gap-x-5 lg:order-none lg:w-auto">
-          <a href="#counter" className={link} onClick={() => onPickType("sweet")}>Sweets</a>
-          <a href="#counter" className={link} onClick={() => onPickType("namkeen")}>Namkeen</a>
-          <a href="#boxes" className={link}>Festival boxes</a>
-          <a href="#builder" className={link}>Build a box</a>
+          <Link href="/?type=sweet#counter" className={link}>Sweets</Link>
+          <Link href="/?type=namkeen#counter" className={link}>Namkeen</Link>
+          <Link href="/#boxes" className={link}>Festival boxes</Link>
+          <Link href="/#builder" className={link}>Build a box</Link>
         </nav>
-        <input type="search" aria-label="Search sweets and namkeen" placeholder="Search kaju katli, chakli…"
-          value={search} onChange={(event) => onSearch(event.target.value)}
-          className="order-last h-12 w-full min-w-0 rounded-lg bg-white px-4 text-plum placeholder:text-plum-soft lg:order-none lg:w-auto lg:flex-1" />
-        <p aria-live="polite" className="ml-auto rounded-lg bg-yellow px-4 py-2 font-bold text-plum lg:ml-0">
-          Cart ({cartCount})
-        </p>
+        <nav aria-label="Account" className="ml-auto flex flex-wrap items-center justify-end gap-x-5">
+          {profile?.role === "admin" && <Link href="/admin" className={link}>Admin</Link>}
+          {profile ? (
+            <>
+              <Link href="/orders" className={link}>My orders</Link>
+              <form action={logOut}><button type="submit" className={link}>Log out</button></form>
+            </>
+          ) : (
+            <Link href="/login" className={link}>Log in</Link>
+          )}
+          <Link href="/cart" className="btn bg-yellow text-plum">Cart ({cartCount})</Link>
+        </nav>
       </div>
     </header>
   );

@@ -1,11 +1,12 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "./supabase/server";
 import type { FestivalBox, Product } from "./types";
 
 const PRODUCT_FIELDS = "id, slug, name, type, region, place, shelf_life_days, price_per_kg, stock_grams, image";
 
 // Reads products, boxes and box_items from Supabase. Returns null if they cannot be loaded.
-export async function getStore(): Promise<{ products: Product[]; boxes: FestivalBox[] } | null> {
+export const getStore = cache(async (): Promise<{ products: Product[]; boxes: FestivalBox[] } | null> => {
   try {
     const supabase = await createClient();
     const [products, boxes, boxItems] = await Promise.all([
@@ -32,7 +33,9 @@ export async function getStore(): Promise<{ products: Product[]; boxes: Festival
         .filter((box) => box.items.length > 0),
     };
   } catch (error) {
+    // Let Next.js handle its own signals, such as "this page needs cookies".
+    if (error && typeof error === "object" && "digest" in error) throw error;
     console.error("Could not load the store:", error instanceof Error ? error.message : error);
     return null;
   }
-}
+});

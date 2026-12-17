@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Mukta, Yatra_One } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import "./globals.css";
 
 const mukta = Mukta({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-mukta" });
@@ -13,7 +15,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${mukta.variable} ${yatra.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="flex min-h-screen flex-col font-sans">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

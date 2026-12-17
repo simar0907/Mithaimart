@@ -1,8 +1,9 @@
 import { boxShelfLife, formatPrice, formatWeight } from "@/lib/store-rules";
 import type { FestivalBox } from "@/lib/types";
+import { AddButton } from "./add-button";
 import { SweetArt } from "./sweet-art";
 
-export function FestivalBoxes({ boxes, onAdd }: { boxes: FestivalBox[]; onAdd: () => void }) {
+export function FestivalBoxes({ boxes }: { boxes: FestivalBox[] }) {
   return (
     <section id="boxes" className="bg-green-tile">
       <div className="mx-auto max-w-[1240px] px-6 py-[clamp(48px,6vw,80px)]">
@@ -26,8 +27,7 @@ export function FestivalBoxes({ boxes, onAdd }: { boxes: FestivalBox[]; onAdd: (
                     <span className="text-[15px]">keeps {boxShelfLife(box.items)} days</span>
                   </p>
                   {inStock ? (
-                    <button type="button" onClick={onAdd} aria-label={`Add ${box.name} to cart`}
-                      className="min-h-11 rounded-lg bg-pink px-[18px] font-bold text-white">Add</button>
+                    <AddButton items={[{ boxId: box.id }]} describe={box.name} />
                   ) : (
                     <p className="font-bold">Sold out</p>
                   )}

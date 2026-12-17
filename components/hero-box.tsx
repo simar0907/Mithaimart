@@ -1,13 +1,16 @@
+"use client";
+
 import { useState } from "react";
 import { bestBefore, formatPrice, formatWeight, priceFor, WEIGHTS } from "@/lib/store-rules";
 import type { Product } from "@/lib/types";
+import { AddButton } from "./add-button";
 import { ChoiceButton } from "./choice-button";
 import { SweetArt } from "./sweet-art";
 
 const FEATURED = ["kaju-katli", "motichoor-laddoo", "jalebi", "kesar-peda", "chakli"];
 const SPACES = 16; // A full box is 1 kg.
 
-export function HeroBox({ products, today, onAdd }: { products: Product[]; today: string; onAdd: () => void }) {
+export function HeroBox({ products, today }: { products: Product[]; today: string }) {
   const featured = products.filter((product) => FEATURED.includes(product.slug));
   const choices = featured.length > 0 ? featured : products.slice(0, 5);
   const [productId, setProductId] = useState(choices[0].id);
@@ -44,9 +47,8 @@ export function HeroBox({ products, today, onAdd }: { products: Product[]; today
                 </ChoiceButton>
               ))}
             </div>
-            <button type="button" onClick={onAdd} className="min-h-[52px] rounded-lg bg-yellow px-7 text-lg font-bold text-plum">
-              Add to cart
-            </button>
+            <AddButton items={[{ productId: product.id, grams }]} label="Add to cart" describe={`${formatWeight(grams)} ${product.name}`}
+              className="btn min-h-[52px] bg-yellow px-7 text-lg text-plum" />
           </div>
         </div>
 

@@ -1,22 +1,48 @@
-import { useState } from "react";
-import { buildSampleBox, formatPrice, formatWeight, priceFor } from "@/lib/store-rules";
-import type { FestivalBox } from "@/lib/types";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { buildBox, type BuiltBox } from "@/lib/actions/box-builder";
+import type { CartItem } from "@/lib/actions/cart";
+import { formatPrice, formatWeight, priceFor } from "@/lib/store-rules";
+import type { Product } from "@/lib/types";
+import { AddButton } from "./add-button";
 import { SweetArt } from "./sweet-art";
 
-const field = "mt-1 h-[50px] w-full rounded-lg border-2 border-plum bg-white px-3";
+// Splits a weight into the packs we sell: 1 kg, 500 g and 250 g.
+function toPacks(productId: number, grams: number): CartItem[] {
+  let left = grams;
+  return [1000, 500, 250].flatMap((size) => {
+    const quantity = Math.floor(left / size);
+    left -= quantity * size;
+    return quantity > 0 ? [{ productId, grams: size, quantity }] : [];
+  });
+}
 
-// Uses the sample formula in lib/store-rules.ts. AI replaces it in a later step.
-export function BoxBuilder({ boxes }: { boxes: FestivalBox[] }) {
-  const [boxId, setBoxId] = useState(boxes[0].id);
-  const [people, setPeople] = useState("12");
-  const [budget, setBudget] = useState("1500");
-  const [result, setResult] = useState(() => buildSampleBox(boxes[0], 12, 1500));
+export function BoxBuilder({ products, festivals }: { products: Product[]; festivals: string[] }) {
+  const [box, setBox] = useState<BuiltBox | null>(null);
+  const [error, setError] = useState("");
+  const [pending, startTransition] = useTransition();
+  const router = useRouter();
 
-  function build(event: React.FormEvent) {
+  function build(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const box = boxes.find((choice) => choice.id === boxId) ?? boxes[0];
-    setResult(buildSampleBox(box, Number(people), Number(budget)));
+    const form = new FormData(event.currentTarget);
+    setError("");
+    startTransition(async () => {
+      const result = await buildBox(String(form.get("festival")), Number(form.get("people")), Number(form.get("budget")));
+      if ("needsLogin" in result) router.push("/login?next=/");
+      else if ("error" in result) {
+        setBox(null);
+        setError(result.error);
+      } else setBox(result.box);
+    });
   }
+
+  const rows = (box?.mix ?? []).flatMap(({ productId, grams }) => {
+    const product = products.find((p) => p.id === productId);
+    return product ? [{ product, grams, price: priceFor(product.price_per_kg, grams) }] : [];
+  });
 
   return (
     <section id="builder" className="bg-yellow">
@@ -24,45 +50,46 @@ export function BoxBuilder({ boxes }: { boxes: FestivalBox[] }) {
         <form onSubmit={build} className="min-w-0 flex-[1_1_320px]">
           <h2 className="font-display text-[clamp(34px,4vw,50px)] leading-[1.1]">Tell us the festival, we’ll fill the box</h2>
           <p className="mt-3.5 mb-6 max-w-[32em] text-[19px]">
-            Say how many people are coming and what you want to spend. We pick the sweets and weights, and keep the total inside your budget.
+            Say how many people are coming and what you want to spend. AI picks the sweets and weights, and we keep the total inside your budget.
           </p>
           <div className="mb-5 grid gap-4 sm:grid-cols-3">
             <label>Festival
-              <select value={boxId} onChange={(event) => setBoxId(Number(event.target.value))} className={field}>
-                {boxes.map((box) => <option key={box.id} value={box.id}>{box.festival}</option>)}
-              </select>
+              <input name="festival" list="festivals" required maxLength={40} defaultValue="Diwali" className="field" />
+              <datalist id="festivals">{festivals.map((name) => <option key={name} value={name} />)}</datalist>
             </label>
             <label>People
-              <input type="number" required min={1} max={200} value={people} onChange={(event) => setPeople(event.target.value)} className={field} />
+              <input name="people" type="number" required min={1} max={200} defaultValue={12} className="field" />
             </label>
             <label>Budget in ₹
-              <input type="number" required min={1} value={budget} onChange={(event) => setBudget(event.target.value)} className={field} />
+              <input name="budget" type="number" required min={1} max={200000} defaultValue={1500} className="field" />
             </label>
           </div>
-          <button type="submit" className="min-h-[52px] rounded-lg bg-plum px-7 text-lg font-bold text-white">Build my box</button>
+          <button type="submit" disabled={pending} className="btn min-h-[52px] bg-plum px-7 text-lg text-white">
+            {pending ? "Building your box" : "Build my box"}
+          </button>
         </form>
 
         <div aria-live="polite" className="min-w-0 flex-[1_1_320px] rounded-xl bg-white px-7 py-6">
-          {result.items.length === 0 ? (
-            <p className="text-[19px] font-bold">That budget is too small for a box. Try ₹300 or more.</p>
-          ) : (
+          {error && <p className="text-[19px] font-bold">{error}</p>}
+          {!box && !error && <p className="text-[19px]">Your box will show here, with each sweet, its weight and the total.</p>}
+          {box && (
             <>
-              <h3 className="mb-2.5 text-[22px] leading-tight font-bold">
-                Sample {result.festival} box for {result.people}
-              </h3>
+              <h3 className="text-[22px] leading-tight font-bold">{box.festival} box for {box.people}</h3>
+              <p className="mt-1 mb-2.5 text-plum-soft">{box.byAi ? `Mix chosen by AI. ${box.note}` : box.note}</p>
               <ul>
-                {result.items.map(({ product, grams }) => (
+                {rows.map(({ product, grams, price }) => (
                   <li key={product.id} className="flex items-center gap-3.5 border-b border-[#e7d7df] py-2">
                     <SweetArt src={product.image} size={44} />
                     <span className="flex-1">{product.name}, {formatWeight(grams)}</span>
-                    <span className="font-bold">{formatPrice(priceFor(product.price_per_kg, grams))}</span>
+                    <span className="font-bold">{formatPrice(price)}</span>
                   </li>
                 ))}
               </ul>
-              <p className="flex justify-between gap-4 pt-4 text-xl font-bold">
-                <span>{formatWeight(result.grams)} in all</span>
-                <span>{formatPrice(result.total)}</span>
+              <p className="flex justify-between gap-4 py-4 text-xl font-bold">
+                <span>{formatWeight(rows.reduce((sum, row) => sum + row.grams, 0))} in all</span>
+                <span>{formatPrice(rows.reduce((sum, row) => sum + row.price, 0))}</span>
               </p>
+              <AddButton items={box.mix.flatMap((item) => toPacks(item.productId, item.grams))} label="Add all to cart" describe={`${box.festival} box`} />
             </>
           )}
         </div>
