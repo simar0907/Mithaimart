@@ -454,13 +454,14 @@ export function createShop({ canvas, products, boxes, calm, onPickProduct, onPic
   function frame(time: number) {
     if (light && !trip && time - last < 300) return;
     const gap = time - last;
-    const passed = Math.min(0.25, gap / 1000);
+    const passed = Math.min(1, gap / 1000);
     last = time;
-    if (!light) {
-      averageGap += (Math.min(gap, 400) - averageGap) * 0.1;
+    // Longer gaps mean the browser paused this page, not that the device is slow.
+    if (!light && gap < 500) {
+      averageGap += (gap - averageGap) * 0.1;
       if (averageGap > 70) {
         light = true;
-        renderer.setPixelRatio(0.6);
+        renderer.setPixelRatio(0.75);
       }
     }
 

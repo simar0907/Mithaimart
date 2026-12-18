@@ -137,7 +137,7 @@ export function Shop3D({ products, boxes, today }: Props) {
       ) : (
         <div className="bg-pink">
           <div className="mx-auto w-full max-w-[1240px] px-6 py-4">
-            <div ref={counterButtons} role="group" aria-label="Counters" className="flex gap-2.5 overflow-x-auto p-1">
+            <div ref={counterButtons} role="group" aria-label="Counters" className="flex gap-2.5 overflow-x-auto p-1 [scrollbar-color:#ffffff99_transparent] [scrollbar-width:thin]">
               {REGIONS.map((region) => (
                 <ChoiceButton key={region} onPink selected={stop === region} onClick={() => go(region)}>{region}</ChoiceButton>
               ))}
@@ -147,7 +147,7 @@ export function Shop3D({ products, boxes, today }: Props) {
 
             {stop === "inside" && <p className="px-1 pt-3 text-[19px]">Welcome in. Choose a counter, or tap any sweet you can see.</p>}
             {here.length > 0 && (
-              <ul aria-label={`${stop} counter`} className="relative mt-2 flex gap-2.5 overflow-x-auto p-1">
+              <ul aria-label={`${stop} counter`} className="relative mt-2 flex gap-2.5 overflow-x-auto p-1 [scrollbar-color:#ffffff99_transparent] [scrollbar-width:thin]">
                 {here.map((product) => (
                   <li key={product.id} className="shrink-0">
                     <button type="button" aria-pressed={product.id === chosenId} onClick={() => go(product.region, product.id)}
@@ -161,7 +161,7 @@ export function Shop3D({ products, boxes, today }: Props) {
               </ul>
             )}
             {stop === "boxes" && (
-              <ul aria-label="Festival boxes" className="relative mt-2 flex gap-2.5 overflow-x-auto p-1">
+              <ul aria-label="Festival boxes" className="relative mt-2 flex gap-2.5 overflow-x-auto p-1 [scrollbar-color:#ffffff99_transparent] [scrollbar-width:thin]">
                 {boxes.map((box) => (
                   <li key={box.id} className="flex shrink-0 items-center gap-3 rounded-lg bg-white py-1.5 pr-3 pl-1.5 text-plum">
                     <BoxPhoto photos={boxPhotos(box)} width={64} className="h-12 w-12 rounded-md" />
