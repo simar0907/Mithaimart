@@ -421,6 +421,7 @@ export function createShop({ canvas, products, boxes, calm, onPickProduct, onPic
   }
 
   function show(nextStop: Stop, productId: number | null) {
+    if (nextStop === stop && productId === chosen) return;
     const entering = stop === "outside" && nextStop !== "outside";
     const leaving = stop !== "outside" && nextStop === "outside";
     const sameCounter = stop === nextStop;
