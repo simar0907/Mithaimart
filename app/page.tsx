@@ -1,8 +1,8 @@
 import { BoxBuilder } from "@/components/box-builder";
 import { FestivalBoxes } from "@/components/festival-boxes";
+import { HeroBox } from "@/components/hero-box";
 import { Offers } from "@/components/offers";
 import { ProductList, type TypeFilter } from "@/components/product-list";
-import { Shop3D } from "@/components/shop-3d/shop-3d";
 import { StoreMessage } from "@/components/store-message";
 import { getStore } from "@/lib/get-store";
 import { todayInIndia } from "@/lib/store-rules";
@@ -18,7 +18,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   }
   return (
     <>
-      <Shop3D products={store.products} boxes={store.boxes} today={todayInIndia()} />
+      <HeroBox products={store.products} today={todayInIndia()} />
       <ProductList key={startType} products={store.products} startType={startType} />
       {store.boxes.length > 0 && <FestivalBoxes boxes={store.boxes} />}
       <BoxBuilder products={store.products} festivals={store.boxes.map((box) => box.festival)} />
