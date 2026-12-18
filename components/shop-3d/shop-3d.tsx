@@ -32,7 +32,7 @@ export function Shop3D({ products, boxes, today }: Props) {
 
   useEffect(() => {
     shop.current?.show(stop, chosenId);
-  }, [stop, chosenId]);
+  }, [stop, chosenId, status]);
 
   // The button that was pressed goes away at the door, so keyboard users are moved to the next one.
   const wasOutside = useRef(true);
@@ -48,7 +48,7 @@ export function Shop3D({ products, boxes, today }: Props) {
     let cancelled = false;
     (async () => {
       try {
-        const [{ createShop }] = await Promise.all([import("./scene"), document.fonts.ready]);
+        const [{ createShop }] = await Promise.all([import("./scene"), Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, 3000))])]);
         const signFont = getComputedStyle(document.documentElement).getPropertyValue("--font-yatra");
         if (signFont) await document.fonts.load(`60px ${signFont}`, "MithaiMart").catch(() => {});
         if (cancelled || !canvas.current) return;
