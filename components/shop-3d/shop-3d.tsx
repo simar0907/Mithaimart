@@ -18,6 +18,8 @@ type Props = { products: Product[]; boxes: FestivalBox[]; today: string };
 export function Shop3D({ products, boxes, today }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const shop = useRef<ReturnType<typeof createShop> | null>(null);
+  // Adding to the cart sends this page fresh data. The 3D shop keeps what it opened with, so it never restarts mid-visit.
+  const [shelves] = useState({ products, boxes });
   const counterButtons = useRef<HTMLDivElement>(null);
   const enterButton = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
@@ -54,13 +56,13 @@ export function Shop3D({ products, boxes, today }: Props) {
         if (cancelled || !canvas.current) return;
         shop.current = createShop({
           canvas: canvas.current,
-          products,
-          boxes,
+          products: shelves.products,
+          boxes: shelves.boxes,
           calm: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           onPickDoor: () => go("inside"),
           onPickBoxes: () => go("boxes"),
           onPickProduct: (id) => {
-            const product = products.find((item) => item.id === id);
+            const product = shelves.products.find((item) => item.id === id);
             if (product) go(product.region, id);
           },
         });
@@ -75,7 +77,7 @@ export function Shop3D({ products, boxes, today }: Props) {
       shop.current?.dispose();
       shop.current = null;
     };
-  }, [products, boxes]);
+  }, [shelves]);
 
   // Old devices without 3D get the simple homepage top instead.
   if (status === "unavailable") return <HeroBox products={products} today={today} />;
