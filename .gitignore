@@ -42,3 +42,6 @@ next-env.d.ts
 
 # the empty template is safe to share
 !.env.example
+
+# fetched by scripts/get-photos.mjs
+/public/photos/

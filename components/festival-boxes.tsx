@@ -1,7 +1,7 @@
-import { boxShelfLife, formatPrice, formatWeight } from "@/lib/store-rules";
+import { boxPhotos, boxShelfLife, formatPrice, formatWeight } from "@/lib/store-rules";
 import type { FestivalBox } from "@/lib/types";
 import { AddButton } from "./add-button";
-import { SweetArt } from "./sweet-art";
+import { BoxPhoto } from "./photo";
 
 export function FestivalBoxes({ boxes }: { boxes: FestivalBox[] }) {
   return (
@@ -16,7 +16,7 @@ export function FestivalBoxes({ boxes }: { boxes: FestivalBox[] }) {
             const inStock = box.items.every((item) => item.product.stock_grams >= item.grams);
             return (
               <li key={box.id} className="flex flex-col">
-                <SweetArt src={box.image} size={280} className="h-auto w-full" />
+                <BoxPhoto photos={boxPhotos(box)} width={240} className="w-full rounded-xl" />
                 <h3 className="mt-4 mb-1 text-[22px] leading-tight font-bold">{box.name}</h3>
                 <p className="mb-3.5">
                   {box.items.map((item) => `${item.product.name} ${formatWeight(item.grams)}`).join(", ")}

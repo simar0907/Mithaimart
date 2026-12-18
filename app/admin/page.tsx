@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminNav } from "@/components/admin-nav";
 import { StoreMessage } from "@/components/store-message";
-import { SweetArt } from "@/components/sweet-art";
+import { BoxPhoto, Photo } from "@/components/photo";
 import { requireAdmin } from "@/lib/auth";
 import { getStore } from "@/lib/get-store";
-import { formatPrice, formatWeight } from "@/lib/store-rules";
+import { boxPhotos, formatPrice, formatWeight } from "@/lib/store-rules";
 
 export const metadata: Metadata = { title: "Admin | MithaiMart" };
 
@@ -32,7 +32,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           <tbody>
             {store.products.map((product) => (
               <tr key={product.id} className="border-b border-[#e7d7df]">
-                <td className={cell}><span className="flex items-center gap-3 font-bold"><SweetArt src={product.image} size={40} className="h-10 w-10 object-contain" />{product.name}</span></td>
+                <td className={cell}><span className="flex items-center gap-3 font-bold"><Photo src={product.image} width={96} className="h-10 w-10 rounded-md" />{product.name}</span></td>
                 <td className={cell}>{product.type === "sweet" ? "Sweet" : "Namkeen"}</td>
                 <td className={cell}>{product.region}</td>
                 <td className={cell}>{product.shelf_life_days} days</td>
@@ -52,7 +52,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <ul>
         {store.boxes.map((box) => (
           <li key={box.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[#e7d7df] py-3">
-            <SweetArt src={box.image} size={56} className="h-14 w-14 object-contain" />
+            <BoxPhoto photos={boxPhotos(box)} width={96} className="h-14 w-14 rounded-md" />
             <span className="min-w-[200px] flex-1"><strong>{box.name}</strong><span className="block">{box.items.map((item) => `${item.product.name} ${formatWeight(item.grams)}`).join(", ")}</span></span>
             <strong>{formatPrice(box.price)}</strong>
             <Link href={`/admin/boxes/${box.id}`} aria-label={`Edit ${box.name}`} className="link inline-flex min-h-11 items-center">Edit</Link>

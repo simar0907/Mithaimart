@@ -36,7 +36,11 @@ export default async function CartPage() {
               {totals.grams === BULK_LIMIT_GRAMS ? "Add any sweet to get 10% off." : `Add more than ${formatWeight(BULK_LIMIT_GRAMS - totals.grams)} to get 10% off.`}
             </p>
           )}
-          <Link href="/checkout" className="btn-pink mt-5 w-full">Check out</Link>
+          {lines.some((line) => line.shortOf.length > 0) ? (
+            <p className="mt-5 font-bold">Some sweets have run low. Lower the quantity or remove them to check out.</p>
+          ) : (
+            <Link href="/checkout" className="btn-pink mt-5 w-full">Check out</Link>
+          )}
         </div>
       </div>
     </div>

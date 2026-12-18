@@ -6,7 +6,7 @@ import { formatPrice, formatWeight, priceFor, WEIGHTS } from "@/lib/store-rules"
 import type { Product } from "@/lib/types";
 import { AddButton } from "./add-button";
 import { ChoiceButton } from "./choice-button";
-import { SweetArt } from "./sweet-art";
+import { Photo } from "./photo";
 
 export type TypeFilter = "all" | Product["type"];
 
@@ -61,8 +61,8 @@ export function ProductList({ products, startType }: { products: Product[]; star
         {shown.map((product) => (
           <li key={product.id} className="flex min-w-0 flex-col">
             <Link href={`/products/${product.slug}`} className="group">
-            <div className={`flex aspect-[5/4] items-center justify-center rounded-[10px] ${product.type === "sweet" ? "bg-green-tile" : "bg-yellow-tile"}`}>
-              <SweetArt src={product.image} size={160} className="h-[76%] w-[58%]" />
+            <div className="aspect-[5/4] overflow-hidden rounded-[10px]">
+              <Photo src={product.image} className="h-full w-full" />
             </div>
             <h3 className="mt-3.5 text-[21px] leading-tight font-bold group-hover:text-pink">{product.name}</h3>
             </Link>

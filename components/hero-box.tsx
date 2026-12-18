@@ -5,10 +5,10 @@ import { bestBefore, formatPrice, formatWeight, priceFor, WEIGHTS } from "@/lib/
 import type { Product } from "@/lib/types";
 import { AddButton } from "./add-button";
 import { ChoiceButton } from "./choice-button";
-import { SweetArt } from "./sweet-art";
+import { Photo } from "./photo";
 
 const FEATURED = ["kaju-katli", "motichoor-laddoo", "jalebi", "kesar-peda", "chakli"];
-const SPACES = 16; // A full box is 1 kg.
+const SPACES = 4; // Each space holds 250 g, so a full box is 1 kg.
 
 export function HeroBox({ products, today }: { products: Product[]; today: string }) {
   const featured = products.filter((product) => FEATURED.includes(product.slug));
@@ -35,7 +35,7 @@ export function HeroBox({ products, today }: { products: Product[]; today: strin
           <div role="group" aria-label="Sweet" className="mb-5 flex flex-wrap gap-2.5">
             {choices.map((choice) => (
               <ChoiceButton key={choice.id} onPink selected={choice.id === product.id} onClick={() => setProductId(choice.id)}>
-                <SweetArt src={choice.image} size={36} /> {choice.name}
+                <Photo src={choice.image} width={96} className="h-9 w-9 rounded-md" /> {choice.name}
               </ChoiceButton>
             ))}
           </div>
@@ -54,10 +54,10 @@ export function HeroBox({ products, today }: { products: Product[]; today: strin
 
         <div className="mx-auto max-w-[540px] min-w-0 flex-[1_1_320px]">
           <div role="img" aria-label={`A box holding ${formatWeight(grams)} of ${product.name}`} className="mx-[7%] rounded-[14px] bg-yellow p-[4.5%]">
-            <div className="grid grid-cols-4 gap-1.5 rounded-[5px] bg-white p-[3%]">
+            <div className="grid grid-cols-2 gap-2 rounded-[5px] bg-white p-[3%]">
               {Array.from({ length: SPACES }, (_, space) => (
-                <div key={space} className={`aspect-square rounded-full ${space < filled ? "" : "bg-[#f6e9ef]"}`}>
-                  {space < filled && <SweetArt src={product.image} size={100} className="h-full w-full" />}
+                <div key={space} className="aspect-[6/5] overflow-hidden rounded-[4px] bg-[#f6e9ef]">
+                  {space < filled && <Photo src={product.image} first className="h-full w-full" />}
                 </div>
               ))}
             </div>

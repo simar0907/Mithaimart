@@ -7,7 +7,7 @@ import type { CartItem } from "@/lib/actions/cart";
 import { formatPrice, formatWeight, priceFor } from "@/lib/store-rules";
 import type { Product } from "@/lib/types";
 import { AddButton } from "./add-button";
-import { SweetArt } from "./sweet-art";
+import { Photo } from "./photo";
 
 // Splits a weight into the packs we sell: 1 kg, 500 g and 250 g.
 function toPacks(productId: number, grams: number): CartItem[] {
@@ -79,7 +79,7 @@ export function BoxBuilder({ products, festivals }: { products: Product[]; festi
               <ul>
                 {rows.map(({ product, grams, price }) => (
                   <li key={product.id} className="flex items-center gap-3.5 border-b border-[#e7d7df] py-2">
-                    <SweetArt src={product.image} size={44} />
+                    <Photo src={product.image} width={96} className="h-11 w-11 rounded-md" />
                     <span className="flex-1">{product.name}, {formatWeight(grams)}</span>
                     <span className="font-bold">{formatPrice(price)}</span>
                   </li>

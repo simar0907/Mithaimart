@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ProductBuy } from "@/components/product-buy";
 import { Reviews } from "@/components/reviews";
 import { StoreMessage } from "@/components/store-message";
-import { SweetArt } from "@/components/sweet-art";
+import { Photo } from "@/components/photo";
 import { getStore } from "@/lib/get-store";
 import { todayInIndia } from "@/lib/store-rules";
 
@@ -25,8 +25,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     <div className="page">
       <p className="mb-5"><Link href="/#counter" className="link">All sweets and namkeen</Link></p>
       <div className="grid items-center gap-x-[72px] gap-y-8 md:grid-cols-2">
-        <div className={`flex aspect-[5/4] items-center justify-center rounded-xl ${product.type === "sweet" ? "bg-green-tile" : "bg-yellow-tile"}`}>
-          <SweetArt src={product.image} size={360} className="h-[76%] w-[62%] object-contain" />
+        <div className="aspect-[5/4] overflow-hidden rounded-xl">
+          <Photo src={product.image} alt={product.name} width={800} first className="h-full w-full" />
         </div>
         <div>
           <h1 className="title">{product.name}</h1>

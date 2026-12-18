@@ -37,7 +37,8 @@ Access rules in the database let people read only their own cart and orders, and
 - Gift wrap and message
 - Reviews, ratings and an AI summary
 - The box on the homepage fills up as the weight changes
-- A drawing for each of the 30 starting products
+- Real photos of every sweet from Wikimedia Commons, with a credits page
+- Stock limits while adding to the cart. They count every pack size and the sweets inside boxes
 - A demo payment that can fail, to show that nothing is ordered
 
 ## Test list
@@ -51,7 +52,7 @@ Checked on 18 December in an automated browser, on a local copy of the store wit
 | 3 | Stock drops after an order | Pass | To check |
 | 4 | A product added by the admin appears on the store | Pass | To check |
 | 5 | Checkout with an empty cart is blocked | Pass | To check |
-| 6 | Ordering more than the stock is blocked | Pass | To check |
+| 6 | Adding or ordering more than the stock is blocked | Pass | To check |
 | 7 | A logged-out visitor opening the cart is sent to log in | Pass | To check |
 | 8 | A shopper typing the admin address is blocked | Pass | To check |
 | 9 | Changing the order id in the URL does not show another user's order | Pass | To check |
@@ -61,7 +62,7 @@ Checked on 18 December in an automated browser, on a local copy of the store wit
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env.local` and fill in the values.
-3. In a new Supabase project, run `supabase/supabase-setup.sql`, then `supabase/02-reviews-and-boxes.sql`.
+3. In a new Supabase project, run `supabase/supabase-setup.sql`, `supabase/02-reviews-and-boxes.sql`, `supabase/03-stock-checks.sql` and `supabase/04-real-photos.sql`, in that order.
 4. Run `npm run dev` and open http://localhost:3000.
 
 To make an account an admin, run this in the Supabase SQL editor:

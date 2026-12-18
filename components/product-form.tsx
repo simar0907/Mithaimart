@@ -1,5 +1,5 @@
 import { saveProduct } from "@/lib/actions/admin";
-import { PRODUCT_DRAWINGS } from "@/lib/drawings";
+import photos from "@/lib/photos.json";
 import type { Product } from "@/lib/types";
 import { ActionForm } from "./action-form";
 import { ImageField } from "./image-field";
@@ -20,7 +20,7 @@ export function ProductForm({ product }: { product?: Product }) {
         <label className="font-bold">Price per kg in ₹<input name="price_per_kg" type="number" required min={1} step="0.01" defaultValue={product?.price_per_kg} className="field" /></label>
         <label className="font-bold">Shelf life in days<input name="shelf_life_days" type="number" required min={1} max={3650} defaultValue={product?.shelf_life_days} className="field" /></label>
         <label className="font-bold">Stock in kg<input name="stock_kg" type="number" required min={0} step="0.001" defaultValue={product ? product.stock_grams / 1000 : undefined} className="field" /></label>
-        <ImageField current={product?.image ?? ""} drawings={PRODUCT_DRAWINGS} />
+        <ImageField current={product?.image ?? ""} photos={photos.map(({ slug, name }) => ({ name, path: `/photos/${slug}.jpg` }))} />
       </div>
     </ActionForm>
   );

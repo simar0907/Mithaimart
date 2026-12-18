@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/get-photos.mjs",
+    "predev": "node scripts/get-photos.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

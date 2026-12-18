@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { saveBox } from "@/lib/actions/admin";
-import { BOX_DRAWINGS } from "@/lib/drawings";
+import { COLLAGE } from "@/lib/store-rules";
 import type { FestivalBox, Product } from "@/lib/types";
 import { ActionForm } from "./action-form";
 import { ImageField } from "./image-field";
@@ -22,7 +22,7 @@ export function BoxForm({ box, products }: { box?: FestivalBox; products: Produc
         <label className="font-bold">Box name<input name="name" required maxLength={80} defaultValue={box?.name} className="field" /></label>
         <label className="font-bold">Festival<input name="festival" required maxLength={40} defaultValue={box?.festival} className="field" /></label>
         <label className="font-bold">Price in ₹<input name="price" type="number" required min={1} step="0.01" defaultValue={box?.price} className="field" /></label>
-        <ImageField current={box?.image ?? ""} drawings={BOX_DRAWINGS} />
+        <ImageField current={box?.image ?? ""} photos={[{ name: "Photos of what is inside", path: COLLAGE }]} />
       </div>
       <fieldset>
         <legend className="mb-2 text-[22px] font-bold">What is in the box</legend>

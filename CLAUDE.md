@@ -32,6 +32,6 @@ Next.js (App Router), TypeScript, Tailwind, shadcn/ui, Supabase, Claude API, Ver
 - The look comes from design/homepage-reference.html.
 - Colours: pink #B4125A, yellow #FFC233, green #DDE9C4, plum #3B0B26 for text, white background.
 - Fonts: Yatra One for headings, Mukta for everything else.
-- Sweets sit on green tiles, namkeen on yellow #FFE6A3.
+- Use real photos of the sweets. Each one is listed in lib/photos.json with its author and licence.
 - Use sentence case and plain words. Buttons say what they do. No emoji.
 - Every page must work at 390 px wide, by keyboard, and with buttons at least 44 px tall.

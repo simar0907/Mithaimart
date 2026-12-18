@@ -1,4 +1,4 @@
-import type { BoxItem, Product } from "./types";
+import type { BoxItem, FestivalBox, Product } from "./types";
 
 export const WEIGHTS = [250, 500, 1000];
 
@@ -22,6 +22,15 @@ export function bestBefore(today: string, shelfLifeDays: number) {
 
 // A box keeps only as long as the sweet that keeps the shortest.
 export const boxShelfLife = (items: BoxItem[]) => Math.min(...items.map((item) => item.product.shelf_life_days));
+
+// A box without its own photo shows four photos of what is inside, one for each quarter of its weight.
+export const COLLAGE = "collage";
+export function boxPhotos(box: FestivalBox) {
+  if (box.image !== COLLAGE) return [box.image];
+  const parts = box.items.flatMap((item) => Array<string>(Math.max(1, Math.round(item.grams / 250))).fill(item.product.image));
+  const names = box.items.length >= 4 ? box.items.map((item) => item.product.image) : parts;
+  return [0, 1, 2, 3].map((i) => names[i % names.length]);
+}
 
 export const BULK_LIMIT_GRAMS = 5000;
 export const GIFT_WRAP_FEE = 49;
