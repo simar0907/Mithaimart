@@ -72,7 +72,7 @@ export async function buildBox(festivalText: string, people: number, budget: num
     const match = store.boxes.find((box) => box.festival.toLowerCase() === festival.toLowerCase()) ?? store.boxes[0];
     const choices = match ? match.items.map((item) => item.product) : inStock.slice(0, 4);
     mix = formulaMix(choices, people, budget);
-    note = "AI is not available right now, so this is our standard mix.";
+    note = "Our standard mix, sized for your group.";
   }
   if (mix.length === 0) return { error: "That budget is too small for a box. Try ₹300 or more." };
   return { box: { festival, people, mix, note, byAi } };

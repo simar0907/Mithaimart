@@ -50,7 +50,7 @@ export function BoxBuilder({ products, festivals }: { products: Product[]; festi
         <form onSubmit={build} className="min-w-0 flex-[1_1_320px]">
           <h2 className="font-display text-[clamp(34px,4vw,50px)] leading-[1.1]">Tell us the festival, we’ll fill the box</h2>
           <p className="mt-3.5 mb-6 max-w-[32em] text-[19px]">
-            Say how many people are coming and what you want to spend. AI picks the sweets and weights, and we keep the total inside your budget.
+            Say how many people are coming and what you want to spend. We pick the sweets and weights, and keep the total inside your budget.
           </p>
           <div className="mb-5 grid gap-4 sm:grid-cols-3">
             <label>Festival

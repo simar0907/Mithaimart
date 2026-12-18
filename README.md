@@ -11,7 +11,7 @@ An online store for Indian sweets and namkeen, sold by weight. Every product sho
 | Website and server | Next.js, TypeScript |
 | Styling | Tailwind |
 | Database and login | Supabase (Postgres) |
-| AI | Claude API, called only from the server |
+| AI | Claude API code is in place, called only from the server. It is switched off for now because the account has no credit |
 | City and pincode lookup | OpenStreetMap |
 | Hosting | Vercel |
 
@@ -32,10 +32,10 @@ Access rules in the database let people read only their own cart and orders, and
 
 - Roles and private pages
 - Use my location, for city and pincode
-- AI festive box builder. The server checks every sweet, the stock and the total, and adds the whole box to the cart
+- Festive box builder. It sizes a box for the festival, group and budget, and adds the whole box to the cart. It uses a set formula while AI is switched off
 - 10% off orders above 5 kg
 - Gift wrap and message
-- Reviews, ratings and an AI summary
+- Reviews and star ratings. The AI summary is built but switched off
 - The box on the homepage fills up as the weight changes
 - Real photos of every sweet from Wikimedia Commons, with a credits page
 - Stock limits while adding to the cart. They count every pack size and the sweets inside boxes
@@ -43,17 +43,17 @@ Access rules in the database let people read only their own cart and orders, and
 
 ## Test list
 
-Checked on 18 December in an automated browser, on a local copy of the store with the same database rules. The AI and location services were replaced by stand-ins.
+The "Local copy" column was checked on 18 December in an automated browser, on a copy of the store with the same database rules. The AI and location services were replaced by stand-ins. The "Live" column was checked on the live site or its database on the same day.
 
 | # | Check | Local copy | Live URL |
 |---|---|---|---|
-| 1 | 500 g shows half the per-kg price | Pass | To check |
-| 2 | Each order item shows order date + shelf life as its best-before date | Pass | To check |
-| 3 | Stock drops after an order | Pass | To check |
-| 4 | A product added by the admin appears on the store | Pass | To check |
+| 1 | 500 g shows half the per-kg price | Pass | Pass |
+| 2 | Each order item shows order date + shelf life as its best-before date | Pass | Pass |
+| 3 | Stock drops after an order | Pass | Pass |
+| 4 | A product added by the admin appears on the store | Pass | Pass |
 | 5 | Checkout with an empty cart is blocked | Pass | To check |
-| 6 | Adding or ordering more than the stock is blocked | Pass | To check |
-| 7 | A logged-out visitor opening the cart is sent to log in | Pass | To check |
+| 6 | Adding or ordering more than the stock is blocked | Pass | Pass |
+| 7 | A logged-out visitor opening the cart is sent to log in | Pass | Pass |
 | 8 | A shopper typing the admin address is blocked | Pass | To check |
 | 9 | Changing the order id in the URL does not show another user's order | Pass | To check |
 | 10 | 5 kg gets no discount, 5.25 kg gets 10% off | Pass | To check |
@@ -74,4 +74,4 @@ where id = (select id from auth.users where email = 'YOUR EMAIL');
 
 ## How it was built
 
-The database setup and the first full version were built with Claude in a claude.ai chat. See `logs/README.md`.
+The store was built with Claude in a claude.ai chat. `logs/claude-chat-record.md` lists the prompts and what came out of them.

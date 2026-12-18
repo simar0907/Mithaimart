@@ -1,5 +1,7 @@
 # Logs
 
-Put every Claude Code session here, saved with `/export`. Check each file for keys and passwords before pushing.
+| File | What it is |
+|---|---|
+| `claude-chat-record.md` | A summary of the claude.ai chat where most of this store was built. It was written by Claude from that chat. It is not a Claude Code export |
 
-The code up to 18 December, about 1:30 AM, was built in a Claude chat session on claude.ai, not in Claude Code on a computer. `/export` does not cover that session, so it has no log file here.
+Claude Code sessions go here too, saved with `/export`. There are none yet. Check each file for keys and passwords before pushing.
