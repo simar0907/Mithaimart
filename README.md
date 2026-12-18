@@ -10,7 +10,6 @@ An online store for Indian sweets and namkeen, sold by weight. Every product sho
 |---|---|
 | Website and server | Next.js, TypeScript |
 | Styling | Tailwind |
-| 3D shop | three |
 | Database and login | Supabase (Postgres) |
 | AI | Claude API code is in place, called only from the server. It is switched off for now because the account has no credit |
 | City and pincode lookup | OpenStreetMap |
@@ -37,7 +36,7 @@ Access rules in the database let people read only their own cart and orders, and
 - 10% off orders above 5 kg
 - Gift wrap and message
 - Reviews and star ratings. The AI summary is built but switched off
-- A 3D shop on the homepage. The doors open, and the North, West, East and South counters show the sweets and namkeen to pick from. Devices without 3D get a simpler homepage
+- The box on the homepage fills up as the weight changes
 - Real photos of every sweet from Wikimedia Commons, with a credits page
 - Stock limits while adding to the cart. They count every pack size and the sweets inside boxes
 - A demo payment that can fail, to show that nothing is ordered
